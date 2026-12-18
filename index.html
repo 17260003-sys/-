@@ -1,8 +1,8 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="ja">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <title>Pink Dream Land</title>
   <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
 </head>
@@ -10,67 +10,313 @@
 <body>
 <a-scene>
 
-  <!-- 空と床 -->
-  <a-sky color="#EDE5FF"></a-sky>
-  <a-plane rotation="-90 0 0" width="30" height="30"
-    color="#FCE4EC"></a-plane>
+  <!-- 空 -->
+  <a-sky color="#B9DDF5"></a-sky>
 
-  <!-- 遊園地の看板 -->
-  <a-text value="Pink Dream Land"
-    position="-1.7 3 -5"
-    color="#D66B9A" width="5"></a-text>
+  <!-- クリーム色の地面 -->
+  <a-plane rotation="-90 0 0"
+    width="50" height="50"
+    color="#F8E8D8"></a-plane>
 
-  <!-- 観覧車（親子構造） -->
-  <a-entity id="wheel" position="0 2 -6"
-    animation__spin="property: rotation; to: 0 0 360; dur: 5000; startEvents: spin">
+  <!-- 太陽 -->
+  <a-sphere position="8 9 -15"
+    radius="1.2" color="#FFE8A3"></a-sphere>
 
-    <a-torus radius="1.4" radius-tubular="0.06"
-      color="#F48FB1"></a-torus>
-
-    <a-sphere radius="0.18" color="#FFFFFF"></a-sphere>
-
-    <a-box position="0 1.4 0" width="0.35" height="0.3"
-      depth="0.25" color="#CE93D8"></a-box>
-    <a-box position="1.4 0 0" width="0.35" height="0.3"
-      depth="0.25" color="#FFFFFF"></a-box>
-    <a-box position="0 -1.4 0" width="0.35" height="0.3"
-      depth="0.25" color="#CE93D8"></a-box>
-    <a-box position="-1.4 0 0" width="0.35" height="0.3"
-      depth="0.25" color="#FFFFFF"></a-box>
-
-    <a-cylinder position="0 -1.5 0" radius="0.08"
-      height="1.5" color="#D66B9A"></a-cylinder>
+  <!-- 雲 -->
+  <a-entity position="-5 7 -12">
+    <a-sphere radius="0.8" color="#FFFFFF"></a-sphere>
+    <a-sphere position="0.8 0.1 0"
+      radius="0.7" color="#FFFFFF"></a-sphere>
+    <a-sphere position="-0.7 0.1 0"
+      radius="0.6" color="#FFFFFF"></a-sphere>
   </a-entity>
 
-  <!-- スタートボタン -->
-  <a-box id="startBtn" position="0 0.7 -3"
-    width="1.5" height="0.5" depth="0.2"
-    color="#F48FB1">
-    <a-text value="START" align="center"
-      position="0 0 0.12" color="#FFFFFF" width="3"></a-text>
+  <a-entity position="5 8 -18">
+    <a-sphere radius="0.8" color="#FFFFFF"></a-sphere>
+    <a-sphere position="0.8 0.1 0"
+      radius="0.7" color="#FFFFFF"></a-sphere>
+    <a-sphere position="-0.7 0.1 0"
+      radius="0.6" color="#FFFFFF"></a-sphere>
+  </a-entity>
+
+  <!-- ピンクの道 -->
+  <a-plane position="0 0.02 -9"
+    rotation="-90 0 0"
+    width="3" height="18"
+    color="#F6C9D8"></a-plane>
+
+  <!-- 道の模様 -->
+  <a-box position="0 0.04 -5"
+    width="0.12" height="0.02" depth="0.5"
+    color="#FFFFFF"></a-box>
+  <a-box position="0 0.04 -7"
+    width="0.12" height="0.02" depth="0.5"
+    color="#FFFFFF"></a-box>
+  <a-box position="0 0.04 -9"
+    width="0.12" height="0.02" depth="0.5"
+    color="#FFFFFF"></a-box>
+  <a-box position="0 0.04 -11"
+    width="0.12" height="0.02" depth="0.5"
+    color="#FFFFFF"></a-box>
+
+  <!-- 木 -->
+  <a-cylinder position="-7 1 -6"
+    radius="0.25" height="2"
+    color="#B58B72"></a-cylinder>
+  <a-sphere position="-7 2.4 -6"
+    radius="1.1" color="#A8B99A"></a-sphere>
+
+  <a-cylinder position="7 1 -6"
+    radius="0.25" height="2"
+    color="#B58B72"></a-cylinder>
+  <a-sphere position="7 2.4 -6"
+    radius="1.1" color="#A8B99A"></a-sphere>
+
+  <a-cylinder position="-7 1 -13"
+    radius="0.25" height="2"
+    color="#B58B72"></a-cylinder>
+  <a-sphere position="-7 2.4 -13"
+    radius="1.1" color="#A8B99A"></a-sphere>
+
+  <a-cylinder position="7 1 -13"
+    radius="0.25" height="2"
+    color="#B58B72"></a-cylinder>
+  <a-sphere position="7 2.4 -13"
+    radius="1.1" color="#A8B99A"></a-sphere>
+
+  <!-- タイトル -->
+  <a-text value="Pink Dream Land"
+    position="-2.5 5 -8"
+    color="#D66B9A" width="8"
+    align="center"></a-text>
+
+  <a-text value="Welcome to our dream!"
+    position="-1.8 4.5 -8"
+    color="#FFFFFF" width="5"></a-text>
+
+  <!-- 観覧車の柱 -->
+  <a-cylinder position="-2 0.8 -8"
+    radius="0.18" height="1.6"
+    color="#D66B9A"></a-cylinder>
+
+  <!-- 観覧車 -->
+  <a-entity id="wheel" position="-2 3 -8">
+
+    <a-torus radius="1.6"
+      radius-tubular="0.07"
+      color="#F48FB1"></a-torus>
+
+    <a-cylinder radius="0.18"
+      height="0.2" color="#FFFFFF"
+      rotation="90 0 0"></a-cylinder>
+
+    <a-box position="0 1.6 0"
+      width="0.45" height="0.4" depth="0.35"
+      color="#CE93D8"></a-box>
+
+    <a-box position="1.6 0 0"
+      width="0.45" height="0.4" depth="0.35"
+      color="#FFFFFF"></a-box>
+
+    <a-box position="0 -1.6 0"
+      width="0.45" height="0.4" depth="0.35"
+      color="#F48FB1"></a-box>
+
+    <a-box position="-1.6 0 0"
+      width="0.45" height="0.4" depth="0.35"
+      color="#CE93D8"></a-box>
+
+    <a-box position="1.13 1.13 0"
+      width="0.45" height="0.4" depth="0.35"
+      color="#FFFFFF"></a-box>
+
+    <a-box position="-1.13 1.13 0"
+      width="0.45" height="0.4" depth="0.35"
+      color="#F8BBD0"></a-box>
+
+    <a-box position="1.13 -1.13 0"
+      width="0.45" height="0.4" depth="0.35"
+      color="#CE93D8"></a-box>
+
+    <a-box position="-1.13 -1.13 0"
+      width="0.45" height="0.4" depth="0.35"
+      color="#FFFFFF"></a-box>
+
+  </a-entity>
+
+  <!-- メリーゴーランド -->
+  <a-entity position="3 0 -7">
+
+    <a-entity id="carouselTop">
+
+      <!-- 屋根 -->
+      <a-cone position="0 2.5 0"
+        radius-bottom="1.5" height="1"
+        color="#F48FB1"></a-cone>
+
+      <a-cylinder position="0 1.9 0"
+        radius="1.2" height="0.15"
+        color="#FFFFFF"></a-cylinder>
+
+      <!-- 柱 -->
+      <a-cylinder position="0 1.1 0"
+        radius="0.09" height="1.7"
+        color="#CE93D8"></a-cylinder>
+
+      <!-- 馬 -->
+      <a-entity position="0 0.9 0">
+        <a-box position="0.9 0 0"
+          width="0.45" height="0.4" depth="0.25"
+          color="#FFFFFF"></a-box>
+        <a-sphere position="1.1 0.25 0"
+          radius="0.18" color="#FFFFFF"></a-sphere>
+      </a-entity>
+
+      <a-entity position="0 0.9 0"
+        rotation="0 90 0">
+        <a-box position="0.9 0 0"
+          width="0.45" height="0.4" depth="0.25"
+          color="#CE93D8"></a-box>
+        <a-sphere position="1.1 0.25 0"
+          radius="0.18" color="#CE93D8"></a-sphere>
+      </a-entity>
+
+      <a-entity position="0 0.9 0"
+        rotation="0 180 0">
+        <a-box position="0.9 0 0"
+          width="0.45" height="0.4" depth="0.25"
+          color="#F8BBD0"></a-box>
+        <a-sphere position="1.1 0.25 0"
+          radius="0.18" color="#F8BBD0"></a-sphere>
+      </a-entity>
+
+      <a-entity position="0 0.9 0"
+        rotation="0 270 0">
+        <a-box position="0.9 0 0"
+          width="0.45" height="0.4" depth="0.25"
+          color="#FFFFFF"></a-box>
+        <a-sphere position="1.1 0.25 0"
+          radius="0.18" color="#FFFFFF"></a-sphere>
+      </a-entity>
+
+      <a-sphere position="0 3.1 0"
+        radius="0.2" color="#FFFFFF"></a-sphere>
+
+    </a-entity>
+
+    <!-- 土台 -->
+    <a-cylinder position="0 0.25 0"
+      radius="1.5" height="0.5"
+      color="#F48FB1"></a-cylinder>
+
+  </a-entity>
+
+  <!-- 入り口ゲート -->
+  <a-box position="0 1.5 -4"
+    width="4" height="0.25" depth="0.25"
+    color="#F48FB1"></a-box>
+
+  <a-box position="-1.8 0.8 -4"
+    width="0.25" height="1.6" depth="0.25"
+    color="#FFFFFF"></a-box>
+
+  <a-box position="1.8 0.8 -4"
+    width="0.25" height="1.6" depth="0.25"
+    color="#FFFFFF"></a-box>
+
+  <!-- 星の飾り -->
+  <a-octahedron position="-4 3 -6"
+    radius="0.35" color="#FFFFFF"></a-octahedron>
+
+  <a-octahedron position="4 4 -7"
+    radius="0.35" color="#F8BBD0"></a-octahedron>
+
+  <a-sphere position="4 1 -4"
+    radius="0.3" color="#CE93D8"></a-sphere>
+
+  <a-sphere position="-4 1 -4"
+    radius="0.3" color="#F48FB1"></a-sphere>
+
+  <!-- STARTボタン -->
+  <a-box id="startBtn" class="clickable"
+    position="-1 0.8 -2.5"
+    width="1.5" height="0.6" depth="0.2"
+    color="#D66B9A">
+
+    <a-text value="START"
+      align="center" position="0 0 0.12"
+      color="#FFFFFF" width="3"></a-text>
   </a-box>
 
-  <!-- 飾り -->
-  <a-sphere position="-3 1 -5" radius="0.4"
-    color="#CE93D8"></a-sphere>
-  <a-sphere position="3 1 -5" radius="0.4"
-    color="#FFFFFF"></a-sphere>
+  <!-- STOPボタン -->
+  <a-box id="stopBtn" class="clickable"
+    position="1 0.8 -2.5"
+    width="1.5" height="0.6" depth="0.2"
+    color="#B58ACB">
 
-  <!-- カメラとクリック操作 -->
+    <a-text value="STOP"
+      align="center" position="0 0 0.12"
+      color="#FFFFFF" width="3"></a-text>
+  </a-box>
+
+  <!-- カメラ -->
   <a-entity position="0 1.6 0">
     <a-camera>
-      <a-cursor color="#D66B9A"></a-cursor>
+      <a-entity cursor="rayOrigin: mouse"
+        raycaster="objects: .clickable"></a-entity>
     </a-camera>
   </a-entity>
 
-  <script>
-    // STARTをクリックすると観覧車が回る
-    document.querySelector("#startBtn")
-      .addEventListener("click", function () {
-        document.querySelector("#wheel").emit("spin");
-      });
-  </script>
+  <!-- 出典：A-Frame公式サイト https://aframe.io/ -->
+  <!-- AI使用：ChatGPTをコード作成・修正の補助に使用 -->
 
 </a-scene>
+
+<script>
+  const scene = document.querySelector("a-scene");
+
+  function setupButtons() {
+    const startBtn = document.querySelector("#startBtn");
+    const stopBtn = document.querySelector("#stopBtn");
+    const wheel = document.querySelector("#wheel");
+    const carousel = document.querySelector("#carouselTop");
+
+    // STARTで動く
+    startBtn.addEventListener("click", function () {
+
+      wheel.setAttribute("animation__spin", {
+        property: "rotation",
+        to: "0 0 360",
+        dur: 5000,
+        loop: true,
+        easing: "linear"
+      });
+
+      carousel.setAttribute("animation__spin", {
+        property: "rotation",
+        to: "0 360 0",
+        dur: 4000,
+        loop: true,
+        easing: "linear"
+      });
+
+    });
+
+    // STOPで止まる
+    stopBtn.addEventListener("click", function () {
+
+      wheel.removeAttribute("animation__spin");
+      carousel.removeAttribute("animation__spin");
+
+    });
+  }
+
+  if (scene.hasLoaded) {
+    setupButtons();
+  } else {
+    scene.addEventListener("loaded", setupButtons);
+  }
+</script>
+
 </body>
 </html>
