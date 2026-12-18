@@ -1,0 +1,76 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Pink Dream Land</title>
+  <script src="https://aframe.io/releases/1.8.0/aframe.min.js"></script>
+</head>
+
+<body>
+<a-scene>
+
+  <!-- 空と床 -->
+  <a-sky color="#EDE5FF"></a-sky>
+  <a-plane rotation="-90 0 0" width="30" height="30"
+    color="#FCE4EC"></a-plane>
+
+  <!-- 遊園地の看板 -->
+  <a-text value="Pink Dream Land"
+    position="-1.7 3 -5"
+    color="#D66B9A" width="5"></a-text>
+
+  <!-- 観覧車（親子構造） -->
+  <a-entity id="wheel" position="0 2 -6"
+    animation__spin="property: rotation; to: 0 0 360; dur: 5000; startEvents: spin">
+
+    <a-torus radius="1.4" radius-tubular="0.06"
+      color="#F48FB1"></a-torus>
+
+    <a-sphere radius="0.18" color="#FFFFFF"></a-sphere>
+
+    <a-box position="0 1.4 0" width="0.35" height="0.3"
+      depth="0.25" color="#CE93D8"></a-box>
+    <a-box position="1.4 0 0" width="0.35" height="0.3"
+      depth="0.25" color="#FFFFFF"></a-box>
+    <a-box position="0 -1.4 0" width="0.35" height="0.3"
+      depth="0.25" color="#CE93D8"></a-box>
+    <a-box position="-1.4 0 0" width="0.35" height="0.3"
+      depth="0.25" color="#FFFFFF"></a-box>
+
+    <a-cylinder position="0 -1.5 0" radius="0.08"
+      height="1.5" color="#D66B9A"></a-cylinder>
+  </a-entity>
+
+  <!-- スタートボタン -->
+  <a-box id="startBtn" position="0 0.7 -3"
+    width="1.5" height="0.5" depth="0.2"
+    color="#F48FB1">
+    <a-text value="START" align="center"
+      position="0 0 0.12" color="#FFFFFF" width="3"></a-text>
+  </a-box>
+
+  <!-- 飾り -->
+  <a-sphere position="-3 1 -5" radius="0.4"
+    color="#CE93D8"></a-sphere>
+  <a-sphere position="3 1 -5" radius="0.4"
+    color="#FFFFFF"></a-sphere>
+
+  <!-- カメラとクリック操作 -->
+  <a-entity position="0 1.6 0">
+    <a-camera>
+      <a-cursor color="#D66B9A"></a-cursor>
+    </a-camera>
+  </a-entity>
+
+  <script>
+    // STARTをクリックすると観覧車が回る
+    document.querySelector("#startBtn")
+      .addEventListener("click", function () {
+        document.querySelector("#wheel").emit("spin");
+      });
+  </script>
+
+</a-scene>
+</body>
+</html>
